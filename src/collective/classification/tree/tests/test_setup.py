@@ -11,6 +11,14 @@ from plone.base.utils import get_installer
 import unittest
 
 
+ACTIONS = (
+    "classification.import",
+    "classification.tree.add",
+    "classification.tree.refresh_cache",
+)
+TYPES = ("ClassificationCategory", "ClassificationContainer")
+
+
 class TestSetup(unittest.TestCase):
     """Test that collective.classification.tree is properly installed."""
 
@@ -40,6 +48,23 @@ class TestSetup(unittest.TestCase):
 
         self.assertIn(ICollectiveClassificationTreeLayer, utils.registered_layers())
 
+    def test_actions(self):
+        """Test that the actions of the Actions menu are added."""
+        object_buttons = api.portal.get_tool("portal_actions").object_buttons
+        for action_id in ACTIONS:
+            self.assertIn(action_id, object_buttons)
+
+    def test_catalog(self):
+        """Test that the index and the column of the categories are added."""
+        catalog = api.portal.get_tool("portal_catalog")
+        self.assertIn("classification_categories", catalog.indexes())
+        self.assertIn("classification_categories", catalog.schema())
+
+    def test_types(self):
+        """Test that the types are added."""
+        for portal_type in TYPES:
+            self.assertIn(portal_type, api.portal.get_tool("portal_types"))
+
 
 class TestUninstall(unittest.TestCase):
 
@@ -67,3 +92,20 @@ class TestUninstall(unittest.TestCase):
         from plone.browserlayer import utils
 
         self.assertNotIn(ICollectiveClassificationTreeLayer, utils.registered_layers())
+
+    def test_actions_removed(self):
+        """Test that the actions of the Actions menu are removed."""
+        object_buttons = api.portal.get_tool("portal_actions").object_buttons
+        for action_id in ACTIONS:
+            self.assertNotIn(action_id, object_buttons)
+
+    def test_catalog_removed(self):
+        """Test that the index and the column of the categories are removed."""
+        catalog = api.portal.get_tool("portal_catalog")
+        self.assertNotIn("classification_categories", catalog.indexes())
+        self.assertNotIn("classification_categories", catalog.schema())
+
+    def test_types_kept(self):
+        """The classification trees stay in the site: their types too."""
+        for portal_type in TYPES:
+            self.assertIn(portal_type, api.portal.get_tool("portal_types"))

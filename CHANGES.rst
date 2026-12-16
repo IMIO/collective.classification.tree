@@ -24,6 +24,8 @@ Changelog
 - Rebased the overrides on the Plone 6.2 originals: the listing template on the Dexterity one,
   the category delete confirmation on the `plone.app.content` form and template.
   [chris-adam]
+- Completed the uninstall profile: the actions, the catalog index and its column are removed.
+  [chris-adam]
 
 1.3.0 (2026-08-14)
 ------------------
