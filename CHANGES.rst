@@ -26,6 +26,8 @@ Changelog
   [chris-adam]
 - Completed the uninstall profile: the actions, the catalog index and its column are removed.
   [chris-adam]
+- Removed the old upgrade steps: the profile version is now 2000.
+  [chris-adam]
 
 1.3.0 (2026-08-14)
 ------------------
