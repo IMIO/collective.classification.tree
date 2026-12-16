@@ -10,7 +10,7 @@ Add a category
     A classification container
     Click the content action  classification\\.tree\\.add
     Fill the category form  001  First
-    Click button  css=#form-buttons-add
+    Submit the form  form-buttons-add
     The status message contains  Category added
     The page title is  001 - First
 
@@ -27,7 +27,7 @@ Edit a category
     ${first_url}=  Add a category  ${container_url}  001  First
     Go to  ${first_url}/edit
     Input text  css=#form-widgets-title  First edited
-    Click button  css=#form-buttons-save
+    Submit the form  form-buttons-save
     The status message contains  Changes saved
     The page title is  001 - First edited
 

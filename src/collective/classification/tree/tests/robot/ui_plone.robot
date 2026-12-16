@@ -70,6 +70,13 @@ Cancel the modal
 The modal is closed
     Wait until page does not contain element  ${MODAL}
 
+Submit the form
+    [Documentation]  pat-validation disables the submit buttons while an input is invalid:
+    ...              right after typing, the button may still be disabled
+    [Arguments]  ${button_id}
+    Wait until page contains element  css=#${button_id}:not(.disabled)
+    Click button  css=#${button_id}
+
 The status message contains
     [Arguments]  ${text}
     Wait until element contains  css=.portalMessage  ${text}

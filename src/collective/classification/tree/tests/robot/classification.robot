@@ -32,7 +32,7 @@ Add a category
     [Arguments]  ${parent_url}  ${identifier}  ${title}
     Go to  ${parent_url}/add-ClassificationCategory
     Fill the category form  ${identifier}  ${title}
-    Click button  css=#form-buttons-add
+    Submit the form  form-buttons-add
     The status message contains  Category added
     ${url}=  Get location
     ${url}=  Replace string using regexp  ${url}  /view$  ${EMPTY}
