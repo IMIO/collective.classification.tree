@@ -1,118 +1,139 @@
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"
-      xmlns:tal="http://xml.zope.org/namespaces/tal"
-      xmlns:metal="http://xml.zope.org/namespaces/metal"
+<html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
       lang="en"
-      metal:use-macro="context/main_template/macros/master"
-      i18n:domain="plone.dexterity">
-<head>
-  <metal:block fill-slot="style_slot">
-    <link rel="stylesheet" type="text/css" media="screen" href="++resource++jquery.datatables/media/css/jquery.dataTables.css">
-    <link rel="stylesheet" type="text/css" media="screen" href="++resource++jquery.datatables/media/css/jquery.dataTables_themeroller.css">
-    <link rel="stylesheet" type="text/css" media="screen" href="++resource++jquery.datatables/extras/TableTools/media/css/dataTables.tableTools.min.css">
-    <style type="text/css">.clear{clear:both}</style>
-  </metal:block>
-  <metal:block fill-slot="javascript_slot">
-    <script type="text/javascript" src="++resource++jquery.datatables.js"></script>
-    <script type="text/javascript" src="++resource++jquery.datatables/extras/TableTools/media/js/dataTables.TableTools.js"></script>
-  </metal:block>
-</head>
-<body>
+      metal:use-macro="context/@@main_template/macros/master"
+      xml:lang="en"
+      i18n:domain="plone"
+>
+  <head>
+    <metal:block fill-slot="style_slot">
+      <link href="++resource++jquery.datatables/media/css/jquery.dataTables_themeroller.css"
+            media="screen"
+            rel="stylesheet"
+            type="text/css"
+      />
+      <link href="++resource++jquery.datatables/extras/TableTools/media/css/dataTables.tableTools.min.css"
+            media="screen"
+            rel="stylesheet"
+            type="text/css"
+      />
+      <style type="text/css">.clear{clear:both}</style>
+    </metal:block>
+  </head>
+  <body>
 
-<metal:main fill-slot="main">
-  <div tal:replace="structure provider:plone.abovecontenttitle" />
-  <h1 class="documentFirstHeading" id="parent-fieldname-title" tal:content="context/Title" />
-  <!--div id="viewlet-below-content-title" tal:content="structure provider:plone.belowcontenttitle" tal:condition="not:ajax_load" /-->
+    <metal:main fill-slot="main">
 
-  <p class="documentDescription" tal:content="context/Description" />
+      <div tal:replace="structure provider:plone.abovecontenttitle"></div>
 
-  <tal:block repeat="widget view/widgets/values">
-    <div class="field" tal:condition="python:widget.__name__ not in ('IBasic.title', 'IBasic.description', 'title', 'description',)">
-      <label tal:content="widget/label" />
-      <br />
-      <div tal:content="structure widget/render" />
-    </div>
-  </tal:block>
+      <h1 class="documentFirstHeading"
+          id="parent-fieldname-title"
+          tal:content="context/Title"
+      ></h1>
 
-  <fieldset tal:repeat="group view/groups"
-            tal:attributes="id python:''.join((group.prefix, 'groups.', group.__name__)).replace('.', '-')">
-    <legend tal:content="group/label" />
-    <div class="field" tal:repeat="widget group/widgets/values">
-      <label tal:content="widget/label" />
-      <br />
-      <div tal:content="structure widget/render" />
-    </div>
-  </fieldset>
+      <p class="documentDescription"
+         tal:content="context/Description"
+      ></p>
 
-  <table id="table"
-         class="tree-listing"
-         data-url=""
-         tal:attributes="data-url string:${context/absolute_url}/@tree"
-         i18n:domain="collective.classification.tree">
-    <thead>
-        <tr>
+      <tal:block repeat="widget view/widgets/values">
+        <div class="field"
+             tal:condition="python:widget.__name__ not in ('IBasic.title', 'IBasic.description', 'title', 'description',)"
+        >
+          <label tal:content="widget/label"></label>
+          <br />
+          <div tal:content="structure widget/render"></div>
+        </div>
+      </tal:block>
+
+      <fieldset tal:repeat="group view/groups"
+                tal:attributes="
+                  id python:''.join((group.prefix, 'groups.', group.__name__)).replace('.', '-');
+                "
+      >
+        <legend tal:content="group/label"></legend>
+        <div class="field"
+             tal:repeat="widget group/widgets/values"
+        >
+          <label tal:content="widget/label"></label>
+          <br />
+          <div tal:content="structure widget/render"></div>
+        </div>
+      </fieldset>
+
+      <table id="table"
+             class="tree-listing"
+             data-url=""
+             tal:attributes="
+               data-url string:${context/absolute_url}/@tree;
+             "
+             i18n:domain="collective.classification.tree"
+      >
+        <thead>
+          <tr>
             <th i18n:translate="">Identifier</th>
             <th i18n:translate="">Name</th>
             <th i18n:translate="">Informations</th>
             <th i18n:translate="">Enabled</th>
             <th></th>
-        </tr>
-    </thead>
-  </table>
+          </tr>
+        </thead>
+      </table>
 
-  <script type="text/javascript">
-    $(document).ready(function() {
-      var column_link_renderer = function(data, type, row, meta) {
-        if (type === 'display') {
-          data = '<a href="' + row["@id"] + '">' + data + '</a>';
-        }
-        return data;
-      };
+      <script type="text/javascript">
+        $(document).ready(function() {
+          //<![CDATA[
+          var column_link_renderer = function(data, type, row, meta) {
+            if (type === 'display') {
+              data = '<a href="' + row["@id"] + '">' + data + '</a>';
+            }
+            return data;
+          };
 
-      var column_action_renderer = function(data, type, row, meta) {
-        if (type === 'display') {
-          render = ''
-          data.forEach(function(value, index, array) {
-            render = render + ' <a href="' + value["link"] +  '">' + value["title"] + '</a>';
+          var column_action_renderer = function(data, type, row, meta) {
+            if (type === 'display') {
+              render = ''
+              data.forEach(function(value, index, array) {
+                render = render + ' <a href="' + value["link"] +  '">' + value["title"] + '</a>';
+              });
+            } else {
+              render = data
+            }
+            return render;
+          };
+         //]]>
+
+          $("#table").DataTable({
+            "processing": true,
+            "serverSide": true,
+            "pageLength": 25,
+            "lengthMenu": [5, 10, 25, 50, 100],
+            "ajax": {
+              "url": $("#table").data("url"),
+              "type": "GET",
+              "beforeSend": function (request) {
+                  request.setRequestHeader("Accept", "application/json");
+              }
+            },
+            "search": {
+              "regex": true,
+            },
+            "columns": [
+              {"data": "identifier", "render": column_link_renderer},
+              {"data": "title", "render": column_link_renderer},
+              {"data": "informations"},
+              {"data": "enabled", "searchable": false},
+              {"data": "links", "orderable": false, "searchable": false, "render": column_action_renderer},
+            ],
+            "oLanguage": {
+              "sUrl": "@@collective.js.datatables.translation"
+            },
           });
-        } else {
-          render = data
-        }
-        return render;
-      };
+        });
+      </script>
 
+    </metal:main>
 
-      $("#table").DataTable({
-        "processing": true,
-        "serverSide": true,
-        "pageLength": 25,
-        "lengthMenu": [5, 10, 25, 50, 100],
-        "ajax": {
-          "url": $("#table").data("url"),
-          "type": "GET",
-          "beforeSend": function (request) {
-              request.setRequestHeader("Accept", "application/json");
-          }
-        },
-        "search": {
-          "regex": true,
-        },
-        "columns": [
-          {"data": "identifier", "render": column_link_renderer},
-          {"data": "title", "render": column_link_renderer},
-          {"data": "informations"},
-          {"data": "enabled", "searchable": false},
-          {"data": "links", "orderable": false, "searchable": false, "render": column_action_renderer},
-        ],
-        "oLanguage": {
-          "sUrl": "@@collective.js.datatables.translation"
-        },
-      });
-    });
-  </script>
-
-</metal:main>
-
-</body>
+  </body>
 </html>
-
