@@ -1,6 +1,6 @@
 *** Settings ***
-Documentation  collective.classification.tree keywords, built on the ui_plone6.robot keywords.
-Resource  ui_plone6.robot
+Documentation  collective.classification.tree keywords, built on the ui_plone.robot keywords.
+Resource  ui_plone.robot
 Library  String
 
 

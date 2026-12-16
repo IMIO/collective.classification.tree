@@ -1,6 +1,5 @@
 *** Settings ***
 Documentation  The classification categories behavior: field of a classified content.
-...            Plone 6 only (select2 keywords of ui_plone6.robot).
 Resource  classification.robot
 Test Setup  Open the site as a manager
 Test Teardown  Close the browser
