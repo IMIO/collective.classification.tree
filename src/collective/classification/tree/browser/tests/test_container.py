@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from collective.classification.tree import testing
+from collective.classification.tree.browser.container import ContainerView
 from collective.classification.tree.utils import create_category
 from collective.classification.tree.utils import iterate_over_tree_data
 from plone import api
@@ -16,7 +17,10 @@ class TestContainerView(unittest.TestCase):
         container = api.content.create(
             title="My tree", type="ClassificationContainer", container=portal
         )
-        content = container.restrictedTraverse("@@view")()
+        view = container.restrictedTraverse("@@view")
+        # wins over the plone.app.dexterity view of the containers
+        self.assertIsInstance(view, ContainerView)
+        content = view()
         self.assertIn("My tree</h1>", content)
         self.assertIn('data-url="{0}/@tree"'.format(container.absolute_url()), content)
         self.assertIn('<table id="table"', content)

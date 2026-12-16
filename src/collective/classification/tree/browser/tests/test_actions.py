@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from collective.classification.tree import testing
+from collective.classification.tree.browser.actions import ContextState
+from collective.classification.tree.browser.actions import DeleteConfirmationForm
 from collective.classification.tree.utils import create_category
 from plone import api
 from plone.protect.authenticator import createToken
@@ -25,6 +27,8 @@ class TestContextState(unittest.TestCase):
         state = getMultiAdapter(
             (category, self.layer["request"]), name="plone_context_state"
         )
+        # wins over the plone.app.layout view registered for *
+        self.assertIsInstance(state, ContextState)
         # Actions menu: only delete
         self.assertEqual(["delete"], [a["id"] for a in state.actions("object_buttons")])
         # tabs
@@ -65,13 +69,19 @@ class TestDeleteConfirmationForm(unittest.TestCase):
 
     def test_items_to_delete(self):
         form = self.category.restrictedTraverse("delete_confirmation")
+        # wins over the plone.app.content form registered for *
+        self.assertIsInstance(form, DeleteConfirmationForm)
+        # the sub-categories are counted without the catalog
         self.assertEqual(2, form.items_to_delete)
         content = form()
+        self.assertIn("(This will delete a total of", content)
         self.assertIn(
             "Do you really want to delete this folder and all its contents?", content
         )
         self.assertIn('id="form-buttons-Delete"', content)
         self.assertIn('id="form-buttons-Cancel"', content)
+        # Plone 6.2 form and template: Bootstrap button classes
+        self.assertIn("btn-danger", content)
 
     def test_handle_delete(self):
         self._submit("Delete")

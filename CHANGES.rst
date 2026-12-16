@@ -21,6 +21,9 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- Rebased the overrides on the Plone 6.2 originals: the listing template on the Dexterity one,
+  the category delete confirmation on the `plone.app.content` form and template.
+  [chris-adam]
 
 1.3.0 (2026-08-14)
 ------------------
